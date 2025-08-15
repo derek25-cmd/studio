@@ -28,7 +28,7 @@ export default function LiveMapPage() {
       </div>
       <div className="flex-1 px-6 pb-6 -mt-4">
         {/* We use a key to force a full re-mount if needed, but the primary fix is the dynamic import */}
-        <VehicleMap key={Date.now()} />
+        <VehicleMap />
       </div>
     </div>
   );

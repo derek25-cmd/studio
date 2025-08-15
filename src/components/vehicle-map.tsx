@@ -19,42 +19,37 @@ L.Icon.Default.mergeOptions({
 const VehicleMap = () => {
     const activeVehicles = allVehicles.filter(v => v.status === 'Active' && v.location);
     const tanzaniaCenter: L.LatLngExpression = [-6.369028, 34.888822];
-
-    // This state prevents the map from rendering on the server.
-    const [isClient, setIsClient] = useState(false);
-    useEffect(() => {
-        setIsClient(true);
-    }, []);
-
-    // This is the core of the fix. We use a ref to hold the map instance.
-    // The MapContainer is only rendered once the component has mounted on the client.
     const mapRef = useRef<L.Map | null>(null);
 
+    // This callback is the key to the fix. It sets the map instance on the ref,
+    // which persists across hot-reloads.
+    const whenCreated = (map: L.Map) => {
+        mapRef.current = map;
+    };
+    
     return (
         <div className="w-full h-full rounded-lg overflow-hidden border">
-            {isClient && (
-                <MapContainer
-                    center={tanzaniaCenter}
-                    zoom={6}
-                    scrollWheelZoom={true}
-                    style={{ height: '100%', width: '100%' }}
-                    whenCreated={map => { mapRef.current = map; }}
-                >
-                    <TileLayer
-                        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                    />
-                    {activeVehicles.map(vehicle => vehicle.location && (
-                        <Marker key={vehicle.id} position={[vehicle.location.lat, vehicle.location.lng]}>
-                            <Popup>
-                                <b>{vehicle.make} {vehicle.model}</b><br />
-                                Driver: {vehicle.assignedDriver}<br />
-                                Status: {vehicle.status}
-                            </Popup>
-                        </Marker>
-                    ))}
-                </MapContainer>
-            )}
+            <MapContainer
+                center={tanzaniaCenter}
+                zoom={6}
+                scrollWheelZoom={true}
+                style={{ height: '100%', width: '100%' }}
+                whenCreated={whenCreated} // Use the whenCreated callback
+            >
+                <TileLayer
+                    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                    url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                />
+                {activeVehicles.map(vehicle => vehicle.location && (
+                    <Marker key={vehicle.id} position={[vehicle.location.lat, vehicle.location.lng]}>
+                        <Popup>
+                            <b>{vehicle.make} {vehicle.model}</b><br />
+                            Driver: {vehicle.assignedDriver}<br />
+                            Status: {vehicle.status}
+                        </Popup>
+                    </Marker>
+                ))}
+            </MapContainer>
         </div>
     );
 };

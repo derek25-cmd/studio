@@ -5,9 +5,10 @@ import { Map } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useMemo } from "react";
 
-// Define the dynamic import outside of the component render cycle.
+// The dynamic import is defined outside of the component render cycle.
 // This is the key to preventing re-initialization on fast refresh.
-const DynamicVehicleMap = dynamic(
+// We also ensure SSR is off for this component.
+const VehicleMap = dynamic(
   () => import('@/components/vehicle-map').then(mod => mod.VehicleMap),
   { 
     loading: () => <div className="w-full h-full bg-muted rounded-lg flex items-center justify-center"><p>Loading Map...</p></div>,
@@ -26,7 +27,8 @@ export default function LiveMapPage() {
         />
       </div>
       <div className="flex-1 px-6 pb-6 -mt-4">
-        <DynamicVehicleMap />
+        {/* We use a key to force a full re-mount if needed, but the primary fix is the dynamic import */}
+        <VehicleMap key={Date.now()} />
       </div>
     </div>
   );

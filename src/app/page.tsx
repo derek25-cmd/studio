@@ -16,21 +16,23 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/page-header";
 import { vehicles, maintenanceTasks } from "@/lib/data";
-import { Truck, Wrench, Fuel, FileText, Tractor } from "lucide-react";
+import { Truck, Wrench, Fuel, FileText, Tractor, AlertTriangle, CheckCircle2 } from "lucide-react";
 import { CostChart } from "@/components/cost-chart";
 
 export default function Dashboard() {
   const needsMaintenanceCount = vehicles.filter(v => v.status === 'In Shop').length;
   const upcomingComplianceCount = maintenanceTasks.filter(t => t.status === 'Upcoming').length;
+  const activeVehiclesCount = vehicles.filter(v => v.status === 'Active').length;
+  const overdueTasksCount = maintenanceTasks.filter(t => t.status === 'Overdue').length;
 
   return (
-    <div className="p-6">
+    <div className="p-6 space-y-6">
       <PageHeader
-        title="Welcome to FleetVision"
+        title="Dashboard"
         description="Here's a quick overview of your fleet's status."
         icon={Tractor}
       />
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 mb-6">
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Vehicles</CardTitle>
@@ -38,45 +40,45 @@ export default function Dashboard() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{vehicles.length}</div>
-            <p className="text-xs text-muted-foreground">managed in the system</p>
+            <p className="text-xs text-muted-foreground">{activeVehiclesCount} active</p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Needs Maintenance</CardTitle>
+            <CardTitle className="text-sm font-medium">Maintenance</CardTitle>
             <Wrench className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{needsMaintenanceCount}</div>
-            <p className="text-xs text-muted-foreground">vehicles currently in shop</p>
+            <p className="text-xs text-muted-foreground">vehicles in shop</p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Fuel Consumption</CardTitle>
-            <Fuel className="h-4 w-4 text-muted-foreground" />
+            <CardTitle className="text-sm font-medium">Overdue Tasks</CardTitle>
+            <AlertTriangle className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">1,254 L</div>
-            <p className="text-xs text-muted-foreground">this month so far</p>
+            <div className="text-2xl font-bold">{overdueTasksCount}</div>
+            <p className="text-xs text-muted-foreground">require immediate attention</p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Upcoming Compliance</CardTitle>
-            <FileText className="h-4 w-4 text-muted-foreground" />
+            <CardTitle className="text-sm font-medium">Compliance</CardTitle>
+            <CheckCircle2 className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{upcomingComplianceCount}</div>
-            <p className="text-xs text-muted-foreground">tasks due soon</p>
+            <p className="text-xs text-muted-foreground">upcoming renewals</p>
           </CardContent>
         </Card>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2">
-        <Card>
+      <div className="grid gap-6 lg:grid-cols-3">
+        <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>Cost Trends</CardTitle>
+            <CardTitle>Operational Cost Trends</CardTitle>
             <CardDescription>Monthly operational costs for the last 6 months.</CardDescription>
           </CardHeader>
           <CardContent>
@@ -87,7 +89,7 @@ export default function Dashboard() {
         <Card>
           <CardHeader>
             <CardTitle>Upcoming Maintenance</CardTitle>
-            <CardDescription>Vehicles with maintenance tasks due soon.</CardDescription>
+            <CardDescription>Tasks due soon.</CardDescription>
           </CardHeader>
           <CardContent>
             <Table>
@@ -95,19 +97,20 @@ export default function Dashboard() {
                 <TableRow>
                   <TableHead>Vehicle</TableHead>
                   <TableHead>Task</TableHead>
-                  <TableHead>Due Date</TableHead>
-                  <TableHead>Status</TableHead>
+                  <TableHead className="text-right">Due</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {maintenanceTasks.filter(t => t.status === 'Upcoming' || t.status === 'Overdue').slice(0, 4).map((task) => (
+                {maintenanceTasks.filter(t => t.status === 'Upcoming' || t.status === 'Overdue').slice(0, 5).map((task) => (
                   <TableRow key={task.id}>
-                    <TableCell>{task.vehicle}</TableCell>
-                    <TableCell>{task.task}</TableCell>
-                    <TableCell>{task.dueDate}</TableCell>
                     <TableCell>
-                      <Badge variant={task.status === 'Overdue' ? 'destructive' : 'secondary'}>
-                        {task.status}
+                      <div className="font-medium">{task.vehicle}</div>
+                      <div className="text-xs text-muted-foreground">{task.vehicleId}</div>
+                    </TableCell>
+                    <TableCell>{task.task}</TableCell>
+                    <TableCell className="text-right">
+                       <Badge variant={task.status === 'Overdue' ? 'destructive' : 'secondary'} className="capitalize">
+                        {task.dueDate}
                       </Badge>
                     </TableCell>
                   </TableRow>

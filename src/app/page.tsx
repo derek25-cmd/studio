@@ -13,19 +13,11 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-} from 'recharts';
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/page-header";
-import { vehicles, maintenanceTasks, costData } from "@/lib/data";
+import { vehicles, maintenanceTasks } from "@/lib/data";
 import { Truck, Wrench, Fuel, FileText, Tractor } from "lucide-react";
+import { CostChart } from "@/components/cost-chart";
 
 export default function Dashboard() {
   const needsMaintenanceCount = vehicles.filter(v => v.status === 'In Shop').length;
@@ -88,22 +80,7 @@ export default function Dashboard() {
             <CardDescription>Monthly operational costs for the last 6 months.</CardDescription>
           </CardHeader>
           <CardContent>
-            <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={costData}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
-                <XAxis dataKey="month" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} />
-                <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `$${value}`} />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: 'hsl(var(--card))',
-                    borderColor: 'hsl(var(--border))',
-                    borderRadius: 'var(--radius)',
-                  }}
-                  cursor={{ fill: 'hsl(var(--muted))' }}
-                />
-                <Bar dataKey="cost" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
+            <CostChart />
           </CardContent>
         </Card>
         

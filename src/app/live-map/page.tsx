@@ -1,22 +1,21 @@
-
 "use client";
 
 import { PageHeader } from "@/components/page-header";
 import { Map } from "lucide-react";
-import { VehicleMap } from "@/components/vehicle-map";
 import dynamic from "next/dynamic";
 import { useMemo } from "react";
 
+// Define the dynamic import outside of the component render cycle.
+// This is the key to preventing re-initialization on fast refresh.
+const DynamicVehicleMap = dynamic(
+  () => import('@/components/vehicle-map').then(mod => mod.VehicleMap),
+  { 
+    loading: () => <div className="w-full h-full bg-muted rounded-lg flex items-center justify-center"><p>Loading Map...</p></div>,
+    ssr: false 
+  }
+);
+
 export default function LiveMapPage() {
-
-  const DynamicVehicleMap = useMemo(() => dynamic(
-    () => import('@/components/vehicle-map').then(mod => mod.VehicleMap),
-    { 
-      loading: () => <div className="w-full h-full bg-muted rounded-lg flex items-center justify-center"><p>Loading Map...</p></div>,
-      ssr: false 
-    }
-  ), []);
-
   return (
     <div className="flex flex-col h-screen">
       <div className="p-6">

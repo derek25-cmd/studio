@@ -1,11 +1,24 @@
+
 import type { Vehicle, MaintenanceTask, FuelLog, ComplianceDocument } from './types';
 
+// Approximate bounding box for Tanzania
+const TZ_BOUNDS = {
+  lat: { min: -11.7, max: -1.0 },
+  lng: { min: 29.6, max: 40.5 }
+};
+
+const getRandomLocation = () => ({
+  lat: Math.random() * (TZ_BOUNDS.lat.max - TZ_BOUNDS.lat.min) + TZ_BOUNDS.lat.min,
+  lng: Math.random() * (TZ_BOUNDS.lng.max - TZ_BOUNDS.lng.min) + TZ_BOUNDS.lng.min,
+});
+
+
 export const vehicles: Vehicle[] = [
-  { id: '1', vin: '1GBC2D3E4F5G6H7I8', make: 'Ford', model: 'Transit', year: 2021, assignedDriver: 'John Doe', status: 'Active' },
-  { id: '2', vin: '2HBC2D3E4F5G6H7I9', make: 'Mercedes-Benz', model: 'Sprinter', year: 2022, assignedDriver: 'Jane Smith', status: 'In Shop' },
-  { id: '3', vin: '3IBC2D3E4F5G6H7J0', make: 'Chevrolet', model: 'Express', year: 2020, assignedDriver: 'Mike Johnson', status: 'Active' },
-  { id: '4', vin: '4JBC2D3E4F5G6H7K1', make: 'RAM', model: 'ProMaster', year: 2023, assignedDriver: 'Sarah Williams', status: 'Active' },
-  { id: '5', vin: '5KBC2D3E4F5G6H7L2', make: 'Ford', model: 'F-150', year: 2022, assignedDriver: 'Chris Brown', status: 'Out of Service' },
+  { id: '1', vin: '1GBC2D3E4F5G6H7I8', make: 'Ford', model: 'Transit', year: 2021, assignedDriver: 'John Doe', status: 'Active', location: getRandomLocation() },
+  { id: '2', vin: '2HBC2D3E4F5G6H7I9', make: 'Mercedes-Benz', model: 'Sprinter', year: 2022, assignedDriver: 'Jane Smith', status: 'In Shop', location: getRandomLocation() },
+  { id: '3', vin: '3IBC2D3E4F5G6H7J0', make: 'Chevrolet', model: 'Express', year: 2020, assignedDriver: 'Mike Johnson', status: 'Active', location: getRandomLocation() },
+  { id: '4', vin: '4JBC2D3E4F5G6H7K1', make: 'RAM', model: 'ProMaster', year: 2023, assignedDriver: 'Sarah Williams', status: 'Active', location: getRandomLocation() },
+  { id: '5', vin: '5KBC2D3E4F5G6H7L2', make: 'Ford', model: 'F-150', year: 2022, assignedDriver: 'Chris Brown', status: 'Out of Service', location: getRandomLocation() },
 ];
 
 export const maintenanceTasks: MaintenanceTask[] = [

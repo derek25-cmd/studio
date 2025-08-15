@@ -1,3 +1,4 @@
+
 export type Vehicle = {
   id: string;
   vin: string;
@@ -6,6 +7,10 @@ export type Vehicle = {
   year: number;
   assignedDriver: string;
   status: 'Active' | 'In Shop' | 'Out of Service';
+  location?: {
+    lat: number;
+    lng: number;
+  };
 };
 
 export type MaintenanceTask = {

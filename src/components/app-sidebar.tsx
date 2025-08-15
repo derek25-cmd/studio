@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -11,8 +12,15 @@ import {
   BarChart3,
   FlaskConical,
   Tractor,
+  Map,
 } from "lucide-react";
-
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import {
   Sidebar,
   SidebarContent,
@@ -27,6 +35,7 @@ import { Button } from "./ui/button";
 
 const menuItems = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/live-map", label: "Live Map", icon: Map },
   { href: "/vehicles", label: "Vehicles", icon: Truck },
   { href: "/maintenance", label: "Maintenance", icon: Wrench },
   { href: "/fuel-logs", label: "Fuel Logs", icon: Fuel },
@@ -75,6 +84,7 @@ export function AppSidebar() {
         <SidebarSeparator />
 
         <SidebarMenu>
+          <p className="px-4 py-2 text-xs font-semibold text-muted-foreground group-data-[collapsible=icon]:hidden">AI Tools</p>
           {toolsMenuItems.map((item) => (
             <SidebarMenuItem key={item.href}>
               <SidebarMenuButton
@@ -94,7 +104,7 @@ export function AppSidebar() {
       <SidebarFooter className="group-data-[collapsible=icon]:hidden">
         <Card>
             <CardHeader>
-                <CardTitle className="text-base">Upgrade to Pro</CardTitle>
+                <CardTitle>Upgrade to Pro</CardTitle>
                 <CardDescription>Unlock all features and get unlimited access to our support team.</CardDescription>
             </CardHeader>
             <CardContent>
@@ -104,21 +114,4 @@ export function AppSidebar() {
       </SidebarFooter>
     </Sidebar>
   );
-}
-
-// Dummy components to avoid errors
-function Card({children}: {children: React.ReactNode}) {
-    return <div className="p-2 bg-card-foreground/5 rounded-lg border border-border">{children}</div>
-}
-function CardHeader({children}: {children: React.ReactNode}) {
-    return <div className="flex flex-col space-y-1 p-2">{children}</div>
-}
-function CardTitle({children}: {children: React.ReactNode}) {
-    return <h3 className="font-semibold text-sm text-card-foreground">{children}</h3>
-}
-function CardDescription({children}: {children: React.ReactNode}) {
-    return <p className="text-xs text-muted-foreground">{children}</p>
-}
-function CardContent({children}: {children: React.ReactNode}) {
-    return <div className="p-2 pt-0">{children}</div>
 }
